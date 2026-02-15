@@ -1,0 +1,89 @@
+//Project:Estimate if your car is worth to sell or not and the profit if it is worth it
+
+//For example enter:
+//bmw 330xd
+//sedan
+//winter
+//perfect
+//20000
+//300
+
+//And the console will return:
+//The profit on bmw
+//330xd will be good -
+//4800.00 BGN
+
+//Other examples for entries:
+//audi q7
+//suv
+//summer
+//good
+//9000
+//2500
+
+//Return:
+//The car is not worth selling now
+//Need 700.00 more profit
+
+
+
+
+//And here is the code:
+
+string name = Console.ReadLine().ToLower();
+            string type = Console.ReadLine().ToLower();
+            string season = Console.ReadLine().ToLower();
+            string condition = Console.ReadLine().ToLower();
+            double startPrice = double.Parse(Console.ReadLine());
+            double profit = double.Parse(Console.ReadLine());
+            double discount = 200;
+            double finalprice = 0;
+            switch (type)
+            {
+                case "suv":
+                    switch (condition)
+                    {
+                        case "perfect":
+                            finalprice = 0.3 * startPrice ;
+                            break;
+                        case "good":
+                            finalprice = 0.2 * startPrice ;
+                            break;
+                        case "bad":
+                            finalprice =  0.1 * startPrice;
+                            break;
+                    }
+                    break;
+                case "sedan":
+                    switch (condition)
+                    {
+                        case "perfect":
+                            finalprice = 0.25 * startPrice ;
+                            break;
+                        case "good":
+                            finalprice = 0.15 *startPrice ;
+                            break;
+                        case "bad":
+                            finalprice = 0.1 * startPrice ;
+                            break;
+                    }
+                    break;
+                    
+            }       
+            if (season == "winter")
+                    {
+                        finalprice = finalprice - 200;
+                    }
+                    else if (season == "summer")
+                    {
+                        finalprice = finalprice;
+                    }
+            if (finalprice > profit)
+            {
+                Console.WriteLine($"The profit on {name} will be good - {finalprice:f2} BGN");
+            }
+            else
+            {
+                Console.WriteLine($"The car is not worth selling now.Need {(profit - finalprice):f2} more profit");
+            }
+
